@@ -1,41 +1,39 @@
-# ⚡ Orion — Client Lifecycle Intelligence (v2)
+# Orion Client Lifecycle Intelligence
 
-> AI-powered system that automates the full client lifecycle: requirement intake → proposal generation → project planning → scope control.
+AI-powered system that automates the full client lifecycle: requirement intake → proposal generation → project planning → scope control.
 
----
+## Overview
 
-## 🌟 Features
+Orion is an intelligent client lifecycle management platform that streamlines business operations through automated proposal generation, project planning, and scope monitoring. The system processes client requirements using deterministic algorithms to generate comprehensive deliverables without requiring external AI services.
 
-- **AI Proposal Generator**: Automatically generates comprehensive proposals with executive summaries, scope, technical approach, timeline, pricing, and risk assessment
-- **Smart Project Planner**: Creates detailed project plans with task generation, timeline calculation, resource allocation, and milestones
-- **Scope Monitor**: Detects scope changes, calculates variance, generates alerts, and provides change control recommendations
-- **Lead Intelligence**: Analyzes lead interactions and provides engagement scoring and insights
-- **Deterministic Processing**: Works offline with intelligent inference for vague client requirements
+## Features
 
----
+- **Proposal Generation**: Automatically generates comprehensive proposals with executive summaries, scope definitions, technical approaches, timelines, pricing, and risk assessments
+- **Project Planning**: Creates detailed project plans with automatic task generation, timeline calculations, resource allocation, and milestone definitions
+- **Scope Monitoring**: Detects scope changes, calculates variance metrics, generates alerts, and provides change control recommendations
+- **Lead Intelligence**: Analyzes lead interactions and provides engagement scoring with actionable insights
+- **Deterministic Processing**: Operates offline with intelligent inference capabilities for handling vague client requirements
 
-## 🚀 Quick Start
+## Installation
 
 ### Prerequisites
 
 - Python 3.8 or higher
 - pip package manager
 
-### Installation
+### Setup
+
+Clone the repository and install dependencies:
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd client_lifecycle_ai_v2
-
-# Install dependencies
-cd client_lifecycle_ai_v2
+git clone https://github.com/PrabgunMokha/orion-client-lifecycle-ai-.git
+cd client_lifecycle_ai_v2/client_lifecycle_ai_v2
 pip install -r requirements.txt
 ```
 
 ### Configuration
 
-Create a `.env` file in the `client_lifecycle_ai_v2` directory:
+Create a `.env` file in the `client_lifecycle_ai_v2` directory with the following environment variables:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
@@ -49,18 +47,16 @@ cd src
 python main_app.py
 ```
 
-The application will start at `http://localhost:5000`
+The application will be available at `http://localhost:5000`
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 client_lifecycle_ai_v2/
 ├── client_lifecycle_ai_v2/
 │   ├── src/
 │   │   ├── main_app.py              # Flask application entry point
-│   │   ├── proposal_generator.py    # AI proposal generation logic
+│   │   ├── proposal_generator.py    # Proposal generation logic
 │   │   ├── project_planner.py       # Project planning and task management
 │   │   ├── scope_monitor.py         # Scope change detection and monitoring
 │   │   ├── lead_intelligence.py     # Lead analysis and scoring
@@ -86,15 +82,13 @@ client_lifecycle_ai_v2/
 └── README.md
 ```
 
----
+## Core Modules
 
-## 🔧 Core Modules
-
-### 1. Proposal Generator
+### Proposal Generator
 
 The `ProposalGenerator` class handles:
 - Normalizing vague client requirements
-- Inferring project types, features, and tech stack
+- Inferring project types, features, and technology stack
 - Calculating dynamic pricing based on complexity
 - Building comprehensive proposals with risk assessment
 
@@ -103,7 +97,7 @@ The `ProposalGenerator` class handles:
 - `normalize_requirements(requirements)` - Standardizes input data
 - `_calculate_pricing(requirements)` - Dynamic pricing calculation
 
-### 2. Project Planner
+### Project Planner
 
 The `ProjectPlanner` class manages:
 - Automatic task generation based on project type
@@ -116,7 +110,7 @@ The `ProjectPlanner` class manages:
 - `_generate_tasks(requirements)` - Generates task list
 - `_calculate_timeline(tasks)` - Calculates project timeline
 
-### 3. Scope Monitor
+### Scope Monitor
 
 The `ScopeMonitor` class provides:
 - Change detection between original and current scope
@@ -130,7 +124,7 @@ The `ScopeMonitor` class provides:
 - `calculate_scope_variance(current_tasks)` - Calculates variance
 - `generate_scope_report(current_requirements, current_tasks)` - Full report
 
-### 4. Lead Intelligence
+### Lead Intelligence
 
 The `LeadIntelligence` class offers:
 - Interaction history analysis
@@ -142,9 +136,7 @@ The `LeadIntelligence` class offers:
 - `analyze_interactions(interactions)` - Analyzes lead interactions
 - `correlate_with_closed_deals(interactions, closed_deals)` - Pattern matching
 
----
-
-## 📊 API Endpoints
+## API Endpoints
 
 ### Main Endpoints
 
@@ -158,9 +150,7 @@ The `LeadIntelligence` class offers:
 - `GET /dashboard` - Main dashboard
 - `GET /lead_intelligence` - Lead intelligence view
 
----
-
-## 🧪 Testing
+## Testing
 
 Run the test suite:
 
@@ -177,13 +167,11 @@ python tests/test_vague_request_collection.py
 
 Postman collections are available in `tests/postman/` for API testing.
 
----
-
-## ⚙️ Configuration
+## Configuration
 
 ### Environment Variables
 
-- `OPENAI_API_KEY` - OpenAI API key for AI-powered features (optional, works without it)
+- `OPENAI_API_KEY` - OpenAI API key for AI-powered features (optional, system works without it)
 - `SECRET_KEY` - Flask secret key for session management
 
 ### Pricing Configuration
@@ -194,24 +182,7 @@ Base pricing is configured in `proposal_generator.py`:
 - Complexity multipliers: Simple (1.0x), Medium (1.6x), Complex (2.4x)
 - Rush multiplier: 1.3x for rush projects
 
----
-
-## 🔄 What's New in v2
-
-| Area | v1 | v2 (Orion) |
-|------|----|----|
-| **Design** | Bootstrap boilerplate | Custom dark-mode design system |
-| **Brand** | Generic "Client Lifecycle AI" | Orion — coherent product identity |
-| **Homepage** | Generic feature cards | Flow diagram + live scope demo |
-| **Intake Form** | Basic form on single page | Sidebar step tracker + live price estimator |
-| **Loading UX** | Page reload | Animated loading overlay with live feedback |
-| **Features** | 12 feature chips | 16 feature chips with better categorization |
-| **Complexity** | Dropdown | Visual 3-option card selector |
-| **Estimate** | Static | Live INR estimate updates as you fill the form |
-
----
-
-## 🛠️ Development
+## Development
 
 ### Adding New Features
 
@@ -227,17 +198,13 @@ Base pricing is configured in `proposal_generator.py`:
 - Add docstrings for all public methods
 - Keep comments in English for maintainability
 
----
-
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see LICENSE file for details.
 
----
+## Contributing
 
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
+Contributions are welcome. Please follow these steps:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -245,20 +212,12 @@ Contributions are welcome! Please follow these steps:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
----
-
-## 📧 Support
+## Support
 
 For support, please open an issue in the GitHub repository or contact the maintainers.
 
----
-
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Built with Flask and modern Python practices
 - AI integration with OpenAI API
 - Design inspired by modern SaaS applications
-
----
-
-**Built with ❤️ using Flask + Python**
