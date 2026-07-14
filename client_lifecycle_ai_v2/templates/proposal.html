@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposal - Orion</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f7fb; color: #1f2937; margin: 0; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 18px 40px; }
+    .card { background: #ffffff; border: 1px solid #dbe3f0; border-radius: 16px; padding: 22px; margin-bottom: 16px; }
+    .hero { background: #0f172a; color: #ffffff; }
+    .hero p { color: #dbeafe; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    h1, h2, h3 { margin-top: 0; }
+    ul { margin: 10px 0 0; padding-left: 18px; }
+    .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; }
+    .hero .label { color: #93c5fd; }
+    .big { font-size: 28px; font-weight: 700; margin: 8px 0; }
+    .stat { font-size: 24px; font-weight: 700; }
+    a { color: #2563eb; text-decoration: none; }
+    .actions a { margin-right: 16px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card hero">
+      <div class="label">Simple Proposal</div>
+      <h1>{{ proposal.project_title }}</h1>
+      <p>Prepared for {{ proposal.client_name }}</p>
+      <p>{{ proposal.executive_summary }}</p>
+      <div class="actions">
+        <a href="/create_project_plan">Project plan</a>
+        <a href="/new_client">New proposal</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Estimated Cost</div>
+        <div class="stat">{{ proposal.pricing.currency }} {{ "{:,}".format(proposal.pricing.total_price) }}</div>
+      </div>
+      <div class="card">
+        <div class="label">Estimated Timeline</div>
+        <div class="stat">{{ proposal.timeline_and_milestones.summary }}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>What We Will Build</h2>
+      <ul>
+        {% for feature in proposal.project_scope.key_features[:5] %}
+        <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>How The Project Will Move</h2>
+      <ul>
+        {% for item in proposal.timeline_and_milestones.milestones %}
+        <li>{{ item.name }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Included</h2>
+        <ul>
+          {% for item in proposal.project_scope.boundaries.in_scope %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Not Included</h2>
+        <ul>
+          {% for item in proposal.project_scope.boundaries.out_of_scope %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Simple Change Control</h2>
+      <ul>
+        {% for item in proposal.scope_control.change_policy %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

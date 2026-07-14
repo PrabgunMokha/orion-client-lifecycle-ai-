@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Dashboard</title></head>
+<body style="font-family:Arial,sans-serif;background:#0b1020;color:#eef2ff;padding:24px;">
+  <h1>Dashboard</h1>
+  <p><a href="/">Home</a> | <a href="/new_client">New client</a></p>
+  <p>Latest proposal: {{ proposal.project_title if proposal else 'None yet' }}</p>
+  <p>Latest plan tasks: {{ project_plan.total_tasks if project_plan else 0 }}</p>
+  <p>Current scope variance: {{ scope_report.scope_variance.percentage_variance if scope_report else 0 }}%</p>
+</body>
+</html>

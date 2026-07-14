@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scope Monitor - Orion</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#0b1020; color:#eef2ff; margin:0; }
+    .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 48px; }
+    .card { background:#141b34; border:1px solid #28304f; border-radius:16px; padding:20px; margin-bottom:18px; }
+    a { color:#7dd3fc; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="/generate_proposal">Proposal</a> | <a href="/create_project_plan">Project plan</a></p>
+    <h1>Scope Monitor</h1>
+    <div class="card">
+      <h2>Variance</h2>
+      <p><strong>Original hours:</strong> {{ scope_report.scope_variance.original_hours }}</p>
+      <p><strong>Current hours:</strong> {{ scope_report.scope_variance.current_hours }}</p>
+      <p><strong>Variance:</strong> {{ scope_report.scope_variance.percentage_variance }}%</p>
+      <p>{% if scope_report.scope_variance.is_within_threshold %}Within threshold{% else %}Threshold exceeded{% endif %}</p>
+    </div>
+    <div class="card">
+      <h2>Recommendations</h2>
+      <ul>
+        {% for item in scope_report.recommendations %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Detected Changes</h2>
+      {% if scope_report.detected_changes %}
+      <ul>
+        {% for item in scope_report.detected_changes %}
+        <li>{{ item.title }} - {{ item.impact }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No scope changes detected against the approved baseline.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

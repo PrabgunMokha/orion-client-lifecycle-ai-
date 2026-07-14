@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Projects</title></head>
+<body style="font-family:Arial,sans-serif;background:#0b1020;color:#eef2ff;padding:24px;">
+  <h1>Projects</h1>
+  <p><a href="/">Home</a></p>
+  {% if projects %}
+    <ul>{% for project in projects %}<li>{{ project.project_title }} - {{ project.total_tasks }} tasks</li>{% endfor %}</ul>
+  {% else %}
+    <p>No project plan in the current session.</p>
+  {% endif %}
+</body>
+</html>
